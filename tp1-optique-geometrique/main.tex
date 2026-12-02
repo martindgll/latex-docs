@@ -1,0 +1,655 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\usepackage{fancyhdr}
+\pgfplotsset{compat=1.18}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Sabri Daineche -- Martin Dugail}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\title{\textbf{TP1 -- Optique géométrique}}
+\author{Sabri Daineche -- Martin Dugail}
+\date{Mardi 2 décembre}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Lorsqu'un faisceau lumineux passe d'un milieu à un autre, sa trajectoire peut changer selon des règles géométriques précises qui permettent à la fois de mesurer les propriétés optiques d'un matériau et de comprendre la formation des images. Dans le cadre de l'optique géométrique, nous pouvons étudier le comportement des faisceaux de lumière face à ces changements de milieux. Ce TP permet d'étudier expérimentalement ces phénomènes et de vérifier les lois qui régissent le passage de la lumière d'un milieu à l'autre ainsi que la focométrie des lentilles minces.
+
+Selon nous, ce travail a été proposé pour relier les relations algébriques d'optique géométrique à des observations concrètes, mais aussi pour comparer plusieurs méthodes de mesure afin d'en voir la précision et les limites expérimentales.
+
+Au long de ce TP, nous aborderons dans un premier temps la relation de Snell-Descartes et chercherons à la vérifier expérimentalement. Ensuite, nous nous intéresserons au comportement de la lumière lorsqu'elle est déviée par un prisme. Enfin, nous étudierons les propriétés des lentilles minces et mesurerons leurs distances focales par différentes méthodes.
+
+\section{Relations de Snell-Descartes}
+
+L'objectif de cette première partie sera de vérifier expérimentalement les lois de Snell-Descartes et d'en tirer une information quantitative sur l'indice de réfraction du plastique. Pour cela, nous éclairons de deux manières différentes un demi-disque en plastique posé sur un rapporteur. Nous mesurons des angles d'incidence et de réfraction, puis exploitons ces mesures pour vérifier la loi et estimer l'indice de réfraction du plastique.
+
+Voici le matériel dont nous disposons pour effectuer la manipulation :
+\begin{itemize}
+    \item Un demi-disque en plastique
+    \item Un dispositif de mesure des angles (rapporteur blanc)
+    \item Une source laser
+\end{itemize}
+
+Lorsqu'un rayon lumineux traverse le dioptre séparant deux milieux optiques homogènes et isotropes d'indices respectifs $n_1$ et $n_2$, la loi de réfraction de Snell-Descartes établit que le rayon réfracté reste dans le plan d'incidence et vérifie la relation
+\[
+    n_1 \sin(i_1) = n_2 \sin(i_2)
+\]
+où $i_1$ et $i_2$ désignent les angles d'incidence et de réfraction mesurés par rapport à la normale au dioptre. C'est cette loi que nous cherchons à vérifier dans cette expérience.
+
+On peut représenter cette situation avec la figure~\ref{fig:refraction} ci-dessous.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig01_refraction.png}
+    \caption{Réfraction d'un rayon lumineux \textendash{} source : \protect\url{https://les-mirages-ldb1s.webnode.fr})}
+    \label{fig:refraction}
+\end{figure}
+
+Lors de cette première manipulation, nous suivrons le protocole ci-dessous.
+
+\paragraph{Protocole expérimental :}
+\begin{itemize}
+    \item Éclairer le centre du demi-disque par sa face plane
+    \item Faire varier l'angle incident et mesurer l'angle émergent correspondant
+    \item Reporter les valeurs expérimentales des angles et de leur sinus dans un tableau
+    \item Tracer le graphique du sinus de l'angle incident en fonction du sinus de l'angle émergent
+    \item Éclairer le centre du demi-disque par sa face circulaire
+\end{itemize}
+
+Lors de la manipulation il est important de centrer correctement le rapporteur sur le demi-disque pour obtenir une normale passant par le 0 du rapporteur. Donc, pour pouvoir lire correctement les angles obtenus sur le rapporteur avec le moins d'imprécision possible.
+
+Lorsqu'on éclaire le centre du demi-disque par sa face plane, on constate que le rayon incident est réfracté dans le plastique en un faisceau lumineux d'angle réfracté $i_2$ se rapprochant de la normale. On peut représenter cette situation par la figure~\ref{fig:faceplane} ci-dessous.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig02_face_plane.png}
+    \caption{Éclairage du demi-disque par la face plane}
+    \label{fig:faceplane}
+\end{figure}
+
+Lorsqu'on éclaire le centre du demi-disque par sa face circulaire, on observe dans un premier temps que le rayon incident traverse le disque sans être dévié, cela est cohérent étant donné qu'on dirige notre rayon vers le centre du demi-disque, il arrive donc perpendiculairement à la face circulaire. Le faisceau arrive ensuite dans le plastique sur la face plane avec un angle $i_1$, il est réfracté dans l'air en s'éloignant de la normale. On peut représenter cette situation par la figure~\ref{fig:facecirculaire} ci-dessous.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig03_face_circulaire.png}
+    \caption{Éclairage du demi-disque par la face circulaire}
+    \label{fig:facecirculaire}
+\end{figure}
+
+On comprend donc que l'utilisation d'un demi-disque est primordiale car sa géométrie permet à tout rayon issu du centre ou se dirigeant vers ce dernier de traverser la face circulaire avec une incidence normale, il n'est donc pas dévié. La face plane permet d'étudier la déviation des rayons, mais aussi de faciliter l'alignement et la lecture des angles sur le rapporteur.
+
+Nous allons maintenant nous intéresser dans un premier temps à l'éclairage de la face plane.
+
+Après avoir fait varier l'angle incident $i_1$ et mesuré l'angle réfracté $i_2$ correspondant et calculé les sinus de chaque angle, nous obtenons ces valeurs expérimentales :
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{cccc}
+        \toprule
+        $i_1$ & $i_2$ & $\sin(i_1)$ & $\sin(i_2)$ \\
+        \midrule
+        $0^\circ \pm 1^\circ$   & $0^\circ \pm 1^\circ$  & $0{,}000$ & $0{,}000$ \\
+        $10^\circ \pm 1^\circ$  & $6^\circ \pm 1^\circ$  & $0{,}174$ & $0{,}105$ \\
+        $20^\circ \pm 1^\circ$  & $13^\circ \pm 1^\circ$ & $0{,}342$ & $0{,}225$ \\
+        $30^\circ \pm 1^\circ$  & $20^\circ \pm 1^\circ$ & $0{,}500$ & $0{,}342$ \\
+        $40^\circ \pm 1^\circ$  & $26^\circ \pm 1^\circ$ & $0{,}643$ & $0{,}438$ \\
+        $50^\circ \pm 1^\circ$  & $32^\circ \pm 1^\circ$ & $0{,}766$ & $0{,}530$ \\
+        $60^\circ \pm 1^\circ$  & $36^\circ \pm 1^\circ$ & $0{,}866$ & $0{,}588$ \\
+        $70^\circ \pm 1^\circ$  & $40^\circ \pm 1^\circ$ & $0{,}940$ & $0{,}643$ \\
+        $80^\circ \pm 1^\circ$  & $43^\circ \pm 1^\circ$ & $0{,}985$ & $0{,}682$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Tableau de valeurs des angles incidents, réfractés et des sinus de ces angles}
+    \label{tab:angles}
+\end{table}
+
+Afin de vérifier la loi de Snell-Descartes, nous devons montrer qu'il y a proportionnalité entre le sinus de l'angle incident et celui de l'angle réfracté. On décide donc d'utiliser les valeurs des angles obtenues expérimentalement pour tracer le graphique représentant le sinus de $i_1$ en fonction du sinus de $i_2$.
+
+Dans le cadre de ce travail, nous définissons $n_1$ comme l'indice de réfraction de l'air et $n_2$ l'indice de réfraction du plastique. On sait que $n_1 = 1{,}00$.
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.75\textwidth,
+            height=0.45\textwidth,
+            xlabel={$\sin(i_1)$},
+            ylabel={$\sin(i_2)$},
+            xmin=0, xmax=1,
+            ymin=0, ymax=0.8,
+            grid=major,
+            legend pos=north west,
+            x tick label style={/pgf/number format/use comma},
+            y tick label style={/pgf/number format/use comma},
+        ]
+            \addplot[only marks, mark=*, color=blue] coordinates {
+                (0,0) (0.174,0.105) (0.342,0.225) (0.500,0.342)
+                (0.643,0.438) (0.766,0.530) (0.866,0.588)
+                (0.940,0.643) (0.985,0.682)
+            };
+            \addlegendentry{Mesures}
+            \addplot[red, thick, domain=0:1, samples=2] {0.693*x};
+            \addlegendentry{Droite $y = 0{,}693\,x$}
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Graphique représentant la courbe du sinus de l'angle réfracté en fonction de celui de l'angle incident}
+    \label{fig:sin}
+\end{figure}
+
+On précisera qu'il y a bien une incertitude sur le sinus de $i_1$ et $i_2$, mais n'étant pas capable de la calculer nous ne l'avons pas fait apparaître sur le graphique.
+
+Nous obtenons une droite qui passe par l'origine, une fonction linéaire, il y a donc bien proportionnalité entre $\sin(i_1)$ et $\sin(i_2)$. On a $\sin(i_2) = k\sin(i_1)$, $k$ étant le coefficient directeur de la courbe représentant $\sin(i_2) = f(\sin(i_1))$.
+
+À l'aide du graphique, nous pouvons calculer l'indice $n_2$ du plastique. Il faut d'abord calculer le coefficient directeur $k$ de la droite obtenue. D'après la loi de Snell-Descartes,
+\[
+    \sin(i_2) = \frac{n_1}{n_2}\sin(i_1)
+\]
+donc $k = \dfrac{n_1}{n_2}$ d'après la loi de Snell-Descartes $n_1\sin(i_1) = n_2\sin(i_2)$. On multipliera ensuite $k$ par $n_1$ pour obtenir $n_2$ l'indice de réfraction du plastique.
+
+Pour obtenir la pente de la droite (coefficient directeur $k$), nous utilisons les coordonnées de deux points de la droite dans la formule du coefficient directeur. Nous souhaitons avoir une précision maximale, nous sélectionnons donc des points éloignés sur la droite pour calculer sa pente.
+
+Nos deux points de la droite les plus éloignés sont :
+\begin{itemize}
+    \item Point A : $(i_1 = 0^\circ;\ i_2 = 0^\circ)$, soit $\sin(i_1) = 0$ et $\sin(i_2) = 0$
+    \item Point B : $(i_1 = 80^\circ;\ i_2 = 43^\circ)$, soit $\sin(80^\circ) \approx 0{,}985$ et $\sin(43^\circ) \approx 0{,}682$
+\end{itemize}
+
+On a donc :
+\[
+    k = \frac{\sin(i_{2,B}) - \sin(i_{2,A})}{\sin(i_{1,B}) - \sin(i_{1,A})}
+      = \frac{\sin(43^\circ) - \sin(0^\circ)}{\sin(80^\circ) - \sin(0^\circ)}
+      \approx \frac{0{,}682 - 0}{0{,}985 - 0}
+      \approx 0{,}693
+\]
+
+On peut donc calculer l'indice de réfraction du plastique $n_2$ :
+\[
+    k = \frac{n_1}{n_2}
+    \qquad \text{D'où :} \qquad
+    n_2 = \frac{n_1}{k} = \frac{1{,}00}{0{,}693} \approx 1{,}44
+\]
+
+Nous trouvons donc que l'indice de réfraction $n_2$ du plastique est égal à $1{,}44$.
+
+À présent, nous nous intéressons à l'éclairage de la face circulaire du demi-disque.
+
+En s'appuyant sur les schémas des deux situations, nous remarquons que dans le cas où on éclaire la face circulaire, la seule déviation a lieu dans le plastique au niveau de la face plane, lorsque le rayon sort de l'objet. Nous ne nous intéressons pas à l'entrée du rayon dans le demi-disque qui cette fois-ci n'est pas dévié.
+
+On a donc $i_1$ l'angle d'incidence dans le plastique sur la face plane du demi-disque et $i_2$ l'angle réfracté lorsque le rayon sort du plastique pour aller dans l'air. Cependant nous avons défini $n_1$ comme l'indice de l'air et $n_2$ celui du plastique, nous gardons cette notation pour pouvoir comparer les deux pentes obtenues.
+
+Contrairement au premier cas étudié, nous constatons que le rayon réfracté dans l'air s'éloigne de la normale, nous avons donc $i_2 > i_1$. Si nous traçons la même droite que celle tracée dans le premier cas, nous obtenons une pente inverse à celle obtenue précédemment car notre rayon va du plastique vers l'air et non de l'air vers le plastique. En appliquant la loi de Snell-Descartes, nous obtenons $n_2\sin(i_1) = n_1\sin(i_2)$. Au lieu d'avoir une pente $k = \dfrac{n_1}{n_2} > 1$, nous avons $k' = \dfrac{n_2}{n_1} < 1$ car $k'$ est l'inverse de $k$.
+
+Lorsque l'on augmente l'angle d'incidence $i_1$ dans le plastique, l'angle réfracté $i_2$ dans l'air augmente plus vite et atteint $90^\circ$ pour une valeur critique appelée angle limite de réfraction, notée $i_{\text{lim}}$. Pour tout angle d'incidence $i_1 > i_{\text{lim}}$ aucun rayon ne sort plus dans l'air : la totalité du faisceau est réfléchie à l'intérieur du plastique, phénomène appelé réflexion totale interne.
+
+On relève expérimentalement que l'angle limite de réfraction $i_{\text{lim}}$ est égal à $42^\circ$.
+
+Plusieurs causes d'incertitudes sont présentes dans la détermination expérimentale de l'angle $i_{\text{lim}}$ : lecture de la mesure de l'angle sur le rapporteur (précis au degré), savoir si la direction du rayon passe bien par le centre du demi-disque (un demi-degré), savoir exactement l'instant précis où notre réflexion devient totale lors de la manipulation (un demi-degré). Nous définissons une incertitude totale de l'angle limite égale à 2 degrés.
+\[
+    i_{\text{lim}} = 42^\circ \pm 2^\circ
+\]
+
+Finalement nous pouvons calculer la valeur de $n_2$ dans le cas où on éclaire la face circulaire du demi-disque, de la même manière que précédemment.
+
+\section{Déviation par un prisme}
+
+On veut dans cette partie préliminaire redémontrer des formules permettant d'obtenir les coordonnées de l'extremum de déviation.
+
+Montrons que $D = i + i' - A$. On notera par la suite $D^\circ$ la déviation au sens classique du terme :
+\[
+    D = -D^\circ
+\]
+Or,
+\[
+    D^\circ = -D_1 - D_2
+\]
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/fig06_prisme.png}
+    \caption{Schéma du prisme (cf le fascicule du TP)}
+    \label{fig:prisme}
+\end{figure}
+
+On relève grâce à la figure~\ref{fig:prisme} que :
+\begin{align*}
+    i &= r + D_1 \iff D_1 = i - r \\
+    i' &= D_2 + r' \iff D_2 = i' - r' \\
+    r' &= -r + A
+\end{align*}
+
+On en déduit alors,
+\[
+    D = D_1 + D_2 = (i - r + i' - r')
+\]
+\[
+    (i - r + i' - (-r + A)) = (i - r + i' + r - A)
+\]
+
+D'où,
+\[
+    D = i + i' - A
+\]
+
+On déduit de cette expression l'expression de $D$ en fonction de $i$. En effet, d'après la loi de Snell-Descartes :
+\[
+    n_0 \cdot \sin(i) = n \cdot \sin(r)
+\]
+\[
+    r = \arcsin\left(\frac{n_0}{n}\sin(i)\right)
+\]
+Et,
+\[
+    n \cdot \sin(r') = n_0 \cdot \sin(i')
+\]
+\[
+    i' = \arcsin\left(\frac{n}{n_0}\sin(r')\right)
+\]
+\[
+    i' = \arcsin\left(\frac{n}{n_0}\sin(-r + A)\right)
+\]
+\[
+    i' = \arcsin\left(\frac{n}{n_0}\sin\left(-\arcsin\left(\frac{n_0}{n}\sin(i)\right) + A\right)\right)
+\]
+
+Ainsi,
+\[
+    D = i + \arcsin\left(\frac{n}{n_0}\sin\left(\left[-\arcsin\left(\frac{n_0}{n}\sin(i)\right) + A\right]\right)\right) - A
+\]
+
+Pour que $D$ soit extrémal, il faut nécessairement que la fonction exprimée ci-dessus admette un extremum. On admet que cet extremum existe et est unique (on pourrait le prouver en dérivant).
+
+Les deux faces qui dévient la lumière, qu'on appellera alpha et bêta, admettent un axe de symétrie (qui n'est autre que la bissectrice de $A$). Ainsi, que le rayon entre par la face alpha ou la face bêta, il sera dévié de la même manière pour un même angle d'incidence $i$.
+
+Lorsque le rayon entre avec un angle d'incidence $i_m$ tel que $D$ est extrémale, il ressort avec un angle de $i'_m$. Par le principe de retour inverse de la lumière, cela implique que s'il entre avec un angle d'incidence de $i'_m$ dans le prisme, alors il ressort avec un angle de $i_m$ (et le principe de retour inverse nous assure que cette situation existe). La déviation entre la continuation des deux rayons est donc nécessairement la même, puisqu'elle est entre les deux mêmes droites supports et que le sens des deux rayons (incident et émergent) s'inverse simultanément. Cette déviation vaut dans notre situation $D_m$. Or, on a admis que l'extremum était unique, donc il existe un unique angle d'incidence tel que $D(i) = D_m$. Or, on a $D(i_m) = D(i'_m) = D_m$. Donc, $i_m = i'_m$, et par la loi de Snell-Descartes, $r = r'$.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/fig07_prisme_situations.png}
+    \caption{Schéma du prisme dans la situation de base, le cas du retour inverse de la lumière et la réflexion par l'axe de symétrie}
+    \label{fig:prisme_situations}
+\end{figure}
+
+On note $i_m$ et $r_m$ les valeurs de $i$ et de $r$ au minimum de déviation. Rappelons-nous que :
+\[
+    r' = -r + A \iff 2r_m = A \iff r_m = \frac{A}{2}
+\]
+Or, d'après la loi de Snell-Descartes,
+\[
+    n_0 \cdot \sin(i_m) = n \cdot \sin(r_m)
+\]
+\[
+    i_m = \arcsin\left(\frac{n}{n_0}\sin(r_m)\right)
+\]
+\[
+    i_m = \arcsin\left(\frac{n}{n_0}\sin\left(\frac{A}{2}\right)\right)
+\]
+
+Enfin, on va déterminer une dernière égalité qui nous servira par la suite. On rappelle que :
+\[
+    D = i + i' - A, \quad \text{donc}, \quad D_m = 2i_m - A
+\]
+On en déduit donc que :
+\[
+    D_m = 2\arcsin\left(\frac{n}{n_0}\sin\left(\frac{A}{2}\right)\right) - A
+\]
+\[
+    \sin\left(\frac{D_m + A}{2}\right) = \frac{n}{n_0}\sin\left(\frac{A}{2}\right)
+\]
+
+\subsection{Démarche expérimentale}
+
+Après avoir déterminé théoriquement l'angle minimal de déviation de notre prisme (on admettra que l'extremum de déviation du prisme est un minimum, même si on pourrait le prouver par une étude de la monotonie de la fonction $D(i)$), nous allons maintenant procéder à la détermination de l'indice optique du plastique qui le compose, en mesurant son angle minimal de déviation et en utilisant ensuite la formule déterminée auparavant. A priori, on devrait trouver un indice optique d'environ 1,5, puisque la plupart des plastiques ont un indice proche de cette valeur.
+
+\paragraph{Matériel utilisé :}
+\begin{itemize}
+    \item Un prisme en plastique d'indice optique $n$ que l'on cherche à déterminer
+    \item Un prisme en verre
+    \item Un laser de couleur rouge
+    \item Une lampe de couleur blanche
+    \item Un rapporteur précis au degré
+    \item Un ordinateur muni du logiciel Excel
+\end{itemize}
+
+\paragraph{Protocole :}
+\begin{enumerate}
+    \item Mesurer l'angle $A$ au sommet du prisme en plastique
+    \item Éclairer le prisme avec le faisceau laser
+    \item Mesurer l'angle d'incidence et l'angle de déviation
+    \item Reporter ces valeurs dans le tableur
+    \item Changer d'angle d'incidence
+    \item Réitérer les étapes précédentes 5 autres fois
+\end{enumerate}
+
+La première chose que nous avons faite est de mesurer l'angle au sommet du prisme, que nous noterons $A$. Sur notre prisme, il valait $60^\circ$. Cette grandeur entrant en compte dans la formule de la déviation, nous en aurons besoin pour les calculs ultérieurs.
+
+Ensuite, nous avons procédé à la mesure successive de plusieurs angles de déviation, en changeant à chaque fois l'angle d'incidence du rayon lumineux sur le prisme. Nous avons stocké les valeurs obtenues (angle de déviation en fonction de l'angle d'incidence) dans un tableau Excel [figure~\ref{tab:deviation}], ce qui nous a ensuite très facilement permis de tracer la courbe de $D$ en fonction de $i$ [figure~\ref{fig:deviation}]. On observe sur ce graphe que la fonction admet un minimum.
+
+Pour déterminer l'indice optique du prisme que nous avons utilisé, il nous suffit de prendre l'extremum de déviation obtenu expérimentalement, qui vaut dans notre cas $50^\circ \pm 5^\circ$, puis de résoudre l'équation suivante, qui permet à partir des résultats théoriques précédents de déterminer $n$.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{cc}
+        \toprule
+        $D$ & $i$ \\
+        \midrule
+        $47^\circ \pm 1^\circ$ & $30^\circ \pm 1^\circ$ \\
+        $39^\circ \pm 1^\circ$ & $40^\circ \pm 1^\circ$ \\
+        $38^\circ \pm 1^\circ$ & $50^\circ \pm 1^\circ$ \\
+        $39^\circ \pm 1^\circ$ & $60^\circ \pm 1^\circ$ \\
+        $42^\circ \pm 1^\circ$ & $70^\circ \pm 1^\circ$ \\
+        $48^\circ \pm 1^\circ$ & $80^\circ \pm 1^\circ$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Angle de déviation $D$ en fonction de l'angle d'incidence $i$}
+    \label{tab:deviation}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=0.75\textwidth,
+            height=0.45\textwidth,
+            xlabel={$i$ (\textdegree)},
+            ylabel={$D$ (\textdegree)},
+            xmin=25, xmax=85,
+            ymin=35, ymax=50,
+            grid=major,
+            x tick label style={/pgf/number format/use comma},
+            y tick label style={/pgf/number format/use comma},
+        ]
+            \addplot[only marks, mark=*, color=blue] coordinates {
+                (30,47) (40,39) (50,38) (60,39) (70,42) (80,48)
+            };
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Évolution de $D$ en fonction de $i$}
+    \label{fig:deviation}
+\end{figure}
+
+On rappelle le résultat théorique suivant :
+\[
+    \sin\left(\frac{A + D_m}{2}\right) = \frac{n}{n_0}\sin\left(\frac{A}{2}\right)
+\]
+On en déduit alors $n$ :
+\[
+    n = \frac{\sin\left(\dfrac{A + D_m}{2}\right) \times n_0}{\sin\left(\dfrac{A}{2}\right)}
+\]
+
+Sachant que l'on connaît $A$, qui vaut $60^\circ$, $D_m$ qui vaut $50 \pm 5^\circ$ et $n_0$ qui vaut $1{,}000272$, en négligeant la potentielle différence d'indice optique induite par la température. On obtient ainsi :
+\[
+    n = \frac{\sin\left(\dfrac{60 + 50}{2}\right) \times 1{,}000272}{\sin\left(\dfrac{60}{2}\right)} = 1{,}6
+\]
+
+La valeur de 1,6 est cohérente avec l'hypothèse faite en introduction, et avec le fait que le prisme soit composé de plastique.
+
+Toutefois, cette méthode n'est pas parfaitement précise. En effet, comme toute méthode expérimentale, elle induit certaines incertitudes, que nous avons mesuré. La première source d'incertitude, évidente, vient de l'instrument de mesure que nous avons utilisé pour mesurer les angles. Étant précis au degré près, l'incertitude absolue qu'il induit est de $1^\circ$.
+
+Enfin, vient une incertitude l'extremum. Le problème est que la précision du rapporteur et la difficulté de réaliser une mesure bien rigoureuse nous ont un petit peu empêché de réaliser des mesures plus rapprochées que une tous les $10^\circ$. De fait, la mesure de l'extremum est donc précise à $\pm 5^\circ$.
+
+Malheureusement, nous ne savons pas comment calculer l'incertitude car cette formule inclut des sinus. Néanmoins, d'après l'IA Claude, l'incertitude devrait valoir environ 0.07. (Nous n'avons en revanche aucun moyen de le prouver ni de le vérifier, c'est pour cette raison qu'elle n'apparaît pas dans le résultat)
+
+Finalement, notre dernière expérience avec le prisme a été de l'éclairer avec la lumière blanche, qui est donc par définition polychromatique. On a alors observé une décomposition du spectre lumineux de la lumière blanche, comme le montre la [figure~\ref{fig:dispersif}]. On en déduit donc que l'indice du verre dépend de la longueur d'onde de la lumière qui le traverse, ce qui correspond à la définition d'un milieu dispersif. De plus, comme le montre la [figure~\ref{fig:dispersif}], la lumière violette est plus déviée que la lumière rouge. On en déduit que l'indice du verre est une fonction inverse de la longueur d'onde. Autrement dit, le verre est plus réfringent pour les petites longueurs d'ondes.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/fig10_prisme_dispersif.png}
+    \caption{Schéma de la déviation de la lumière blanche par un prisme en verre, dispersif (\protect\url{https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_all.html})}
+    \label{fig:dispersif}
+\end{figure}
+
+\section{Propriétés des lentilles minces}
+
+\subsection{Objectifs}
+
+L'objectif dans cette partie du TP va être de déterminer expérimentalement la distance focale de différentes lentilles minces, à la fois convergentes et divergentes, en utilisant diverses méthodes de focométrie. On définit la focométrie comme la détermination expérimentale de la distance focale d'une lentille.
+
+Un premier objectif va être de déterminer quelle méthode est la plus précise pour déterminer la distance focale d'une lentille convergente quelconque.
+
+Un deuxième objectif va consister à affiner l'approximation « loin $=$ à l'infini ». On a de grandes chances de se rendre compte dans cette partie que le « lointain » est relatif à chaque lentille.
+
+Un dernier objectif sera de déterminer expérimentalement la distance focale d'une lentille divergente en utilisant une propriété de deux lentilles jointes.
+
+\subsection{Matériel utilisé dans les différentes expériences}
+
+\begin{itemize}
+    \item Banc optique gradué, précis au millimètre
+    \item Lentilles convergentes avec différentes distances focales
+    \item Une lentille divergente
+    \item Écrans
+    \item Source lumineuse de couleur blanche
+    \item Un « objet à l'infini », composé d'un objet situé au foyer objet d'une lentille convergente
+    \item Des supports pour les lentilles
+\end{itemize}
+
+\subsection{Focométrie 1}
+
+Dans cette partie, nous allons n'utiliser que des lentilles convergentes. Pour commencer, il faut donc repérer quelles lentilles sont convergentes et quelles lentilles sont divergentes. Pour ce faire, il nous suffit d'observer les bords de la lentille. Si les bords sont larges, et que la lentille est concave, c'est-à-dire « creusée » vers l'intérieur, on peut en déduire que la lentille est divergente (par définition de ce type de lentille). Il ne nous reste donc qu'à prendre les lentilles convexes (bombées vers l'extérieur) à bords fins, qui sont donc les lentilles convergentes.
+
+Pour déterminer la distance focale des lentilles, une première méthode est d'utiliser la relation de conjugaison. Rappelons cette dernière :
+\[
+    \frac{1}{\overline{OA'}} - \frac{1}{\overline{OA}} = \frac{1}{f}
+\]
+On en déduit alors une expression de $f$ :
+\[
+    \frac{\overline{OA} - \overline{OA'}}{\overline{OA'} \times \overline{OA}} = \frac{1}{f}
+\]
+\[
+    \frac{\overline{OA'} \times \overline{OA}}{\overline{OA} - \overline{OA'}} = f
+\]
+
+Pour déterminer $f$, il ne nous reste alors qu'à placer un objet, former une image nette par la lentille sur un écran, puis mesurer la distance $\overline{OA'}$ et la distance $\overline{OA}$ pour finalement appliquer la formule.
+
+Dans notre expérience, $\overline{OA} = -46{,}6\ \text{cm} \pm 1\ \text{mm}$ et $\overline{OA'} = 95{,}4\ \text{cm} \pm 1\ \text{mm}$.
+
+Toutefois, cette méthode n'est pas parfaitement précise car elle dépend intrinsèquement de la précision de la mesure des deux distances. De plus, elle dépend aussi de la précision de la netteté de l'image formée. En effet, si l'image n'est pas parfaitement nette mais seulement à peu près nette, alors la distance $\overline{OA'}$ n'est pas parfaitement précise, ce qui introduit une incertitude supplémentaire.
+
+Finalement, un moyen de réduire vraiment l'incertitude serait de réitérer un grand nombre de fois la mesure, pour des distances $\overline{OA'}$ différentes, puis de faire la moyenne des distances focales $f$ obtenues, ce qui donnerait une bonne estimation de $f$. Pour cette méthode, on pourrait appliquer le protocole suivant :
+\begin{enumerate}
+    \item Placer l'objet à une distance $\overline{OA} = 140\ \text{cm}$ de la lentille
+    \item Noter dans un tableau cette distance
+    \item Former une image nette sur un écran de l'objet par la lentille
+    \item Mesurer la distance $\overline{OA'}$ entre la lentille et l'écran
+    \item Reporter cette valeur dans le tableau
+    \item Appliquer la formule pour déterminer $f$
+    \item Rapprocher l'objet d'une distance 5 cm vers la lentille
+    \item Réitérer les étapes 2 à 7 20 fois
+    \item Faire la moyenne des distances $f$ obtenues à l'étape 6
+\end{enumerate}
+
+\subsection{Focométrie 2}
+
+Une seconde méthode pour déterminer la distance focale d'une lentille convergente consiste à exploiter le cas limite d'un objet situé à l'infini. D'après la relation de conjugaison
+\[
+    \frac{1}{\overline{OA'}} - \frac{1}{\overline{OA}} = \frac{1}{f'}
+\]
+lorsque l'objet est très éloigné de la lentille ($\overline{OA} \to -\infty$), le terme $\frac{1}{\overline{OA}}$ devient négligeable et on obtient directement $\overline{OA'} = f'$.
+
+La distance focale $f'$ de la lentille est donc égale à la distance entre la lentille et le foyer image (ici un écran) lorsque l'objet est à l'infini.
+
+Dans un premier temps, nous faisons l'approximation que notre objet est « à l'infini » en le plaçant à une distance de la lentille très grande devant sa distance focale. On déplace l'écran jusqu'à obtenir une image nette puis on mesure la distance entre l'écran et la lentille, on obtient la distance focale de la lentille avec une incertitude.
+
+On définit cette incertitude par une incertitude de lecture de 0,5 mm de chaque côté pour la lecture sur le banc optique gradué additionnée avec une incertitude sur la netteté de l'image formée (donc sur la position exacte de l'image par rapport à celle qu'on voit sur notre écran) de 1 mm. On a donc une incertitude de 2 mm pour chaque distance focale obtenue par cette méthode.
+
+On utilise ce mode opératoire pour mesurer les distances focales des 3 lentilles convergentes à notre disposition.
+
+Avec cette méthode on obtient les résultats expérimentaux ci-dessous pour les lentilles convergentes qu'on numérote 1, 2 et 3.
+
+\begin{itemize}
+    \item Lentille 1 : $f'_1 = OA'_1 = 10{,}5\ \text{cm} \pm 2\ \text{mm}$
+    \item Lentille 2 : $f'_2 = OA'_2 = 40{,}5\ \text{cm} \pm 2\ \text{mm}$
+    \item Lentille 3 : $f'_3 = OA'_3 = 13{,}3\ \text{cm} \pm 2\ \text{mm}$
+\end{itemize}
+
+Nous cherchons à présent à remesurer les distances focales de ces 3 lentilles mais en utilisant l'objet à l'infini à notre disposition. Cela nous permettra d'obtenir des distances focales plus précises en supprimant l'approximation d'objet à l'infini faite avec la méthode précédente. Nous pourrons ensuite comparer les 2 mesures de chaque focale et déterminer si notre approximation est fiable.
+
+En refaisant l'expérience avec l'objet à l'infini, $f'$ est donnée par la distance $OA'$. On réalise un montage sur le banc optique avec cet objet à l'infini. En plaçant successivement nos lentilles convergentes devant cet objet à l'infini et en ajustant la position de l'écran pour obtenir une image nette, nous relevons les distances focales suivantes :
+\[
+    f'_1 = 12{,}3\ \text{cm} \pm 1\ \text{mm}
+    \qquad
+    f'_2 = 31{,}5\ \text{cm} \pm 1\ \text{mm}
+\]
+\[
+    f'_3 = 10{,}2\ \text{cm} \pm 1\ \text{mm}
+\]
+
+On relève donc que si certaines valeurs, $f'_1$ et $f'_3$ sont relativement proches des valeurs que l'on avait obtenues en faisant l'approximation « loin $=$ à l'infini » (12,3 cm par rapport à 13,3 cm et 10,2 cm par rapport à 10,5 cm), la dernière est très éloignée de la valeur mesurée précédemment. Dans les trois cas, la distance entre l'objet et la lentille était d'environ 1m50. La seule différence est que pour la lentille 2, 1m50 représente 5 distances focales, tandis que pour les deux autres cette distance représente une quinzaine de fois leur distance focale. On peut donc conclure que pour réaliser correctement l'approximation « loin $=$ à l'infini », il faut que l'objet « loin » soit à plus d'une quinzaine de distances focales de la lentille, ce qui correspond à la valeur souvent donnée de « plusieurs dizaines de fois la distance focale ».
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig11_conv_objet_infini.png}
+    \caption{Tracé de rayons d'une lentille convergente avec objet à l'infini}
+    \label{fig:conv_objet_infini}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig12_conv_image_infini.png}
+    \caption{Tracé de rayons d'une lentille convergente avec image à l'infini}
+    \label{fig:conv_image_infini}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig13_div_objet_infini.png}
+    \caption{Tracé de rayons d'une lentille divergente avec objet à l'infini}
+    \label{fig:div_objet_infini}
+\end{figure}
+
+Cependant, on ne réussit pas à obtenir une image nette en répétant la méthode avec une lentille divergente. On s'intéresse à l'explication de ce phénomène en étudiant les tracés de rayons de lentilles convergentes et divergentes dans les cas où l'objet ou l'image est placé à l'infini.
+
+On obtient les figures ci-dessous :
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig14_div_image_infini.png}
+    \caption{Tracé de rayons d'une lentille divergente avec image à l'infini}
+    \label{fig:div_image_infini}
+\end{figure}
+
+Nous remarquons sur les figures~\ref{fig:conv_objet_infini} et~\ref{fig:conv_image_infini} que pour une lentille convergente, si on place l'objet à l'infini alors l'image est au foyer image et si on place l'image à l'infini alors l'objet est au foyer objet. Nous n'aurons donc aucun problème à calculer la distance focale de la lentille convergente à l'aide de la méthode précédente car les objets et images obtenus sont toujours réels.
+
+Cependant, on se rend compte qu'on ne peut pas utiliser la méthode énoncée précédemment pour calculer la distance focale d'une lentille divergente. En effet, si on place l'objet à l'infini alors d'après la figure~\ref{fig:div_objet_infini} on obtiendra une image virtuelle, qu'on ne peut pas capter sur un écran. Si on décide de placer l'image à l'infini alors on obtient un objet virtuel d'après la figure~\ref{fig:div_image_infini}, or nous travaillons avec un objet réel. Cette méthode nous permettra donc de calculer la distance focale d'une lentille convergente.
+
+On en déduit que l'objet à l'infini qu'on utilise dans ce TP, utilise les propriétés de la lentille convergente. C'est un dispositif composé d'une deuxième lentille convergente et d'une source lumineuse placée au foyer objet de cette lentille. Cela permet de rejeter une image à l'infini, donc des rayons parallèles qui iront dans notre lentille principale. C'est un collimateur.
+
+\subsection{Focométrie 3 -- Autocollimation}
+
+Pour préparer cette manipulation, nous avons réalisé un schéma [figure~\ref{fig:autocollimation}] qui permet de mieux comprendre l'intérêt de cette méthode.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/fig15_autocollimation.png}
+    \caption{Schéma de l'image A'B' d'un objet AB obtenue en utilisant la méthode de l'autocollimation}
+    \label{fig:autocollimation}
+\end{figure}
+
+On observe en effet que l'image $A'B'$ d'un objet $AB$ situé dans le plan focal objet se forme dans le même plan focal. Elle fait alors la même taille que l'objet mais est renversée.
+
+On va donc pouvoir utiliser le fait que lorsque l'objet se trouve sur le foyer objet, l'image se forme dans le même plan. Ainsi, en formant une image nette dans le même plan que l'objet, on va pouvoir déterminer $f$ en relevant la distance $\overline{OA}$ au moment où l'image est nette sur l'écran.
+
+\paragraph{Protocole}
+\begin{enumerate}
+    \item Placer le miroir plan derrière la lentille
+    \item Rapprocher ou éloigner l'objet jusqu'à former une image nette dans le plan de l'objet
+    \item Mesurer la distance entre l'ensemble objet-écran et la lentille
+\end{enumerate}
+
+On trouve alors les distances focales suivantes, regroupées dans la [figure~\ref{tab:focales}]. On notera que l'on retrouve les mêmes distances focales que celles trouvées précédemment. La détermination de $f$ ne nécessite que de mesurer une longueur, $\overline{OA}$, et est donc précise au millimètre près.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lc}
+        \toprule
+        & $f$ \\
+        \midrule
+        Lentille 1 & $12{,}3\ \text{cm} \pm 1\ \text{mm}$ \\
+        Lentille 2 & $31{,}5\ \text{cm} \pm 1\ \text{mm}$ \\
+        Lentille 3 & $10{,}5\ \text{cm} \pm 1\ \text{mm}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Tableau des distances focales des trois lentilles}
+    \label{tab:focales}
+\end{table}
+
+\subsection{Le cas des lentilles divergentes}
+
+Après avoir utilisé plusieurs méthodes pour déterminer la distance focale de différentes lentilles convergentes, nous allons finalement essayer de déterminer expérimentalement la distance focale de la lentille divergente qui nous était fournie.
+
+Il n'est pas possible d'utiliser les méthodes précédemment expérimentées pour déterminer la distance focale d'une lentille convergente, tout simplement parce que ces lentilles forment des images virtuelles lorsque l'objet est réel, et qu'il n'est de fait pas possible d'utiliser une méthode qui requiert la formation d'une image sur un écran.
+
+Néanmoins, on peut utiliser une propriété que possèdent deux lentilles accolées, qui est que leur vergence « combinée », car on peut considérer ces deux lentilles comme une seule lentille, est égale à la somme de leurs vergences. On a alors un moyen relativement simple de déterminer la vergence de notre lentille divergente, en l'accolant à une lentille convergente dont on a déterminé plus tôt la distance focale, donc la vergence. On utilisera pour cette manipulation la lentille de distance focale 12,3 cm, car c'est la seule qui pouvait se fixer sur le support pour deux lentilles.
+
+La vergence de cette lentille vaut :
+\[
+    V_1 = \frac{1}{12{,}3 \times 10^{-2}} = 8{,}13\ \delta
+\]
+Calcul de l'incertitude :
+\[
+    \frac{u(V_1)}{V_1} = \frac{u(f)}{f}
+    \iff u(V_1) = V_1 \times \frac{u(f)}{f}
+    \iff u(V_1) = 8{,}13 \times \frac{1 \times 10^{-3}}{12{,}3 \times 10^{-2}} \approx 0{,}07\ \delta
+\]
+On a ensuite mesuré la distance focale des deux lentilles jointes en utilisant la méthode de l'objet à l'infini, détaillée dans la partie 2 de la focométrie. Celle-ci valait $28{,}0\ \text{cm} \pm 1\ \text{mm}$.
+
+On en déduit la vergence de ces deux lentilles, ce qui nous permettra de conclure quant à la vergence, et donc la distance focale, de la lentille divergente.
+\[
+    V_{2\ \text{lentilles}} = \frac{1}{28{,}0 \times 10^{-2}} = 3{,}57\ \text{m}^{-1} = V_1 + V_2
+\]
+Donc,
+\[
+    V_2 = V_{2\ \text{lentilles}} - V_1 = -4{,}56 \pm 0{,}07\ \delta
+\]
+0,07 est obtenu en combinant quadratiquement les incertitudes sur $V_{2\ \text{lentilles}}$, qui vaut environ 0,02 et sur $V_1$ qui vaut donc 0,07.
+
+D'où,
+\[
+    f_{\text{lentille divergente}} = \frac{1}{V_2} = -21{,}9\ \text{cm} \pm 3\ \text{mm}
+\]
+Avec :
+\[
+    u(f_{\text{lentille divergente}}) = f_{\text{lentille divergente}}^2 \times \frac{u(V_{2\ \text{lentilles}})}{V_{2\ \text{lentilles}}}
+\]
+
+Ainsi, calculer la distance focale (image) d'une lentille divergente est tout à fait possible expérimentalement. Il est toutefois nécessaire de posséder une lentille convergente dont on connaît la distance focale pour réaliser ces calculs.
+
+\section{Conclusion générale}
+
+Ce TP nous a permis dans un premier temps de vérifier par l'expérience la loi de Snell-Descartes, résultat théorique du cours.
+
+On a ensuite pu déterminer, toujours expérimentalement, l'indice de réfraction d'un prisme en plastique en utilisant uniquement l'angle de déviation de la lumière au passage de ce prisme. Le reste venait d'un calcul théorique ne nécessitant aucune donnée numérique.
+
+Enfin, nous avons pu tester différentes méthodes pour déterminer la distance focale d'une lentille convergente, et avons vérifié que l'approximation « loin $=$ à l'infini » est relative à chaque lentille. Nous avons conclu quant à cette approximation qu'elle devenait valable à partir d'une vingtaine de distance focale, ce qui est cohérent avec ce que l'on voit souvent dans les exercices par exemple.
+
+De plus, nous avons vu dans cette partie que certaines techniques sont plus précises, car source de moins d'incertitudes.
+
+Finalement, en utilisant un résultat théorique et les mesures de distances focales réalisées préalablement, nous avons même réussi à déterminer la distance focale d'une lentille divergente, qui pourtant ne forme pas d'image réelle !
+
+\vspace{2em}
+\begin{center}
+    \rule{0.5\textwidth}{0.4pt}
+\end{center}
+\vspace{0.5em}
+
+\noindent\textit{Note : la mise en forme et le codage \LaTeX{} de ce document ont été réalisés à l'aide d'une intelligence artificielle, le modèle \textbf{GLM} (\texttt{zai-glm-5-3-flash-vibe-free}), développé par \textbf{Z.ai}.}
+
+\end{document}
