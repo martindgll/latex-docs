@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+
+\definecolor{reflexblue}{RGB}{20,60,120}
+
+\newcommand{\dimof}[1]{\left[#1\right]}
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\Len}{\mathsf{L}}
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\I}{\mathsf{I}}
+\newcommand{\Th}{\mathsf{\Theta}}
+
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+
+\title{\textbf{Reflex Training: Homogeneity of Physics Formulas}\\
+\large Dimensional analysis -- 30 reflex questions}
+\author{Physics exercise sheet}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{tcolorbox}[colback=reflexblue!6,colframe=reflexblue,title=\textbf{The reflex}]
+Every correct physical formula must be \emph{homogeneous}: all terms added or subtracted
+must have the \emph{same} dimensions, and the two sides of an equality must have the
+\emph{same} dimensions. Before using any formula, ask yourself:
+\emph{``Do both sides have the same dimensions?''}
+Pure numbers ($2$, $\pi$, $\tfrac12$, $4\pi^2$) carry no dimension; only the relation
+between dimensions is tested, not the numerical coefficients.
+\end{tcolorbox}
+
+\textbf{Reminder of the base dimensions:} mass $\M$ (kg), length $\Len$ (m),
+time $\T$ (s), electric current $\I$ (A), temperature $\Th$ (K).
+Some useful results: $[v]=\Len\,\T^{-1}$, $[a]=\Len\,\T^{-2}$, $[F]=\M\,\Len\,\T^{-2}$,
+$[E]=\M\,\Len^2\,\T^{-2}$, $[P]=\M\,\Len^2\,\T^{-3}$, $[p]=\M\,\Len\,\T^{-1}$,
+$[\nu]=\T^{-1}$, $[\rho]=\M\,\Len^{-3}$, $[q]=\I\,\T$.
+
+\section*{Part A -- Dimensions of constants (reflex: read them off the formula)}
+
+\begin{enumerate}[leftmargin=*,label=\textbf{A\arabic*.}]
+\item Newton's law of gravitation is $F = G\,\dfrac{m_1 m_2}{r^2}$.
+      Determine the dimensions of the gravitational constant $G$.
+\item Coulomb's law is $F = k\,\dfrac{q_1 q_2}{r^2}$.
+      Determine the dimensions of the electrostatic constant $k$.
+\item The ideal gas law is $P V = n R T$.
+      Determine the dimensions of the gas constant $R$ (quantities of substance
+      $n$ are counted as pure numbers, i.e.\ $[n]=1$).
+\item The average kinetic energy of a gas molecule is $E = \tfrac32\,k_B T$.
+      Determine the dimensions of the Boltzmann constant $k_B$.
+\item Photon energy is $E = h\nu$. Determine the dimensions of the Planck constant $h$.
+\item Hooke's law is $F = -k_s\,x$ (with $x$ the elongation of the spring).
+      Determine the dimensions of the spring constant $k_s$.
+\end{enumerate}
+
+\section*{Part B -- Is the formula homogeneous? (reflex: yes or no, and why)}
+
+For each formula, state immediately whether it is dimensionally homogeneous.
+If it is not, say which term or which side is at fault.
+
+\begin{enumerate}[leftmargin=*,label=\textbf{B\arabic*.},start=7]
+\item Position under constant acceleration: $x(t) = v_0\,t + a\,t^2$.
+\item Velocity after time $t$: $v = a\,t$.
+\item Height of a projectile: $h(t) = v_0\,t - g\,t^3$.
+\item Kinetic energy written as: $E = m\,v$.
+\item Momentum written as: $p = m\,v^2$.
+\item Period of a pendulum: $T = 2\pi\sqrt{\dfrac{l}{g}}$ ($l$ = length).
+\item Free-fall velocity dropped from height $h$: $v = \sqrt{2 g h}$.
+\item Centripetal acceleration: $a_c = \dfrac{v^2}{r}$.
+\item Power delivered by a force: $P = F\,v$.
+\item Force written as: $F = \dfrac{m\,v}{t}$.
+\end{enumerate}
+
+\section*{Part C -- Find the exponent (reflex: balance the dimensions)}
+
+In each case, determine the exponents $x$ and $y$ (or $x$ only) that make the
+formula homogeneous. The prefactor $k$ is dimensionless.
+
+\begin{enumerate}[leftmargin=*,label=\textbf{C\arabic*.},start=17]
+\item Period of a simple pendulum: $T = k\,l^{x}\,g^{y}$. Find $x$ and $y$.
+\item Time for an object to fall from height $h$: $t = k\,h^{x}\,g^{y}$. Find $x$ and $y$.
+\item Speed of a gravity wave on deep water: $v = k\,\lambda^{x}\,g^{y}$, where $\lambda$
+      is the wavelength. Find $x$ and $y$.
+\item Pulsation of a mass--spring oscillator: $\omega = k\,m^{x}\,k_s^{y}$.
+      Find $x$ and $y$ (use $[k_s]$ from question A6).
+\item Stokes terminal velocity of a sphere in a viscous fluid:
+      $v = k\,\dfrac{r^{x}\,\rho\,g}{\eta}$, where the viscosity has dimensions
+      $[\eta] = \M\,\Len^{-1}\,\T^{-1}$. Find $x$ and check that the formula is homogeneous.
+\item de Broglie wavelength: $\lambda = k\,h^{x}\,p^{y}$, where $p$ is momentum.
+      Find $x$ and $y$ (use $[h]$ from question A5).
+\end{enumerate}
+
+\section*{Part D -- Debugging and limits of the reflex}
+
+\begin{enumerate}[leftmargin=*,label=\textbf{D\arabic*.},start=23]
+\item A student writes the mechanical energy as
+      $E = \tfrac12 m\,v + m\,g\,h$.
+      Which term is wrong, and what should it be?
+\item A student writes the ideal gas law as $P V = n R T^2$.
+      Using question A3, show immediately that this cannot be correct.
+\item The heat needed is written $Q = m\,c\,\Delta T + L$, where $c$ is the
+      \emph{specific} heat capacity and $L$ is called the \emph{specific latent heat}.
+      What are the dimensions of the two terms? Is the formula homogeneous, and what
+      does that tell you about the factor $m$ in front of $L$?
+\item The correct falling-distance formula is $x = \tfrac12 a t^2$.
+      If a student forgets the factor $\tfrac12$ and writes $x = a t^2$, can
+      dimensional analysis detect the mistake? What general lesson follows?
+\item In an RLC circuit, three combinations appear:
+      $\sqrt{LC}$, $R\,C$ and $L/R$. Show that all three have the dimensions of a time.
+\item Escape velocity: $v_{\text{esc}} = \sqrt{\dfrac{2 G M}{r}}$.
+      Check that this formula is homogeneous.
+\item Kepler's third law: $T^2 = \dfrac{4\pi^2}{G\,M}\,a^3$ ($a$ = semi-major axis).
+      Check that the whole formula is homogeneous.
+\item The Doppler effect (source moving towards a fixed observer) is written
+      $f' = f\,\dfrac{v + v_0}{v}$. Check the homogeneity, and say whether dimensional
+      analysis could ever tell you whether the sign must be $+$ or $-$.
+\end{enumerate}
+
+\vfill
+\begin{center}\itshape
+Full correction on the annex page (last page).
+\end{center}
+
+\newpage
+\appendix
+\section*{Annex -- Full correction}
+
+\subsection*{Part A}
+
+\textbf{A1.} $[G] = \dimof{F}\,\dimof{r}^2\,\dimof{m}^{-2} = (\M\,\Len\,\T^{-2})\,\Len^2\,\M^{-2}
+= \boxed{\M^{-1}\,\Len^{3}\,\T^{-2}}$.
+
+\textbf{A2.} Same structure as A1 with $[q]=\I\,\T$:
+$[k] = (\M\,\Len\,\T^{-2})\,\Len^2\,(\I\,\T)^{-2} = \boxed{\M\,\Len^{3}\,\T^{-4}\,\I^{-2}}$.
+
+\textbf{A3.} $[R] = \dfrac{[P][V]}{[T]} = \dfrac{(\M\,\Len^{-1}\,\T^{-2})\,\Len^3}{\Th}
+= \boxed{\M\,\Len^{2}\,\T^{-2}\,\Th^{-1}}$ (i.e.\ joules per kelvin).
+
+\textbf{A4.} $[k_B] = \dfrac{[E]}{[T]} = \boxed{\M\,\Len^{2}\,\T^{-2}\,\Th^{-1}}$
+(the same dimensions as $R$, since $R = N_A k_B$ and $N_A$ is dimensionless).
+
+\textbf{A5.} $[h] = \dfrac{[E]}{[\nu]} = \dfrac{\M\,\Len^2\,\T^{-2}}{\T^{-1}}
+= \boxed{\M\,\Len^{2}\,\T^{-1}}$ (same dimensions as angular momentum, $m v r$).
+
+\textbf{A6.} $[k_s] = \dfrac{[F]}{[x]} = \dfrac{\M\,\Len\,\T^{-2}}{\Len}
+= \boxed{\M\,\T^{-2}}$ (N/m).
+
+\subsection*{Part B}
+
+\textbf{B7.} Homogeneous: $[v_0 t] = \Len$, $[a t^2] = \Len\,\T^{-2}\,\T^2 = \Len$, and $[x]=\Len$. \checkmark
+
+\textbf{B8.} Homogeneous: $[a\,t] = \Len\,\T^{-2}\,\T = \Len\,\T^{-1} = [v]$. \checkmark
+
+\textbf{B9.} \emph{Not} homogeneous: $[v_0 t] = \Len$ but $[g\,t^3] = \Len\,\T^{-2}\,\T^3 = \Len\,\T$.
+The exponent of $t$ is wrong; the correct term is $g\,t^2$. $\times$
+
+\textbf{B10.} \emph{Not} homogeneous: $[m v] = \M\,\Len\,\T^{-1}$ (a momentum)
+but $[E] = \M\,\Len^2\,\T^{-2}$. The correct formula is $E = \tfrac12 m v^2$. $\times$
+
+\textbf{B11.} \emph{Not} homogeneous: $[m v^2] = \M\,\Len^2\,\T^{-2}$ (an energy)
+but $[p] = \M\,\Len\,\T^{-1}$. The correct formula is $p = m v$. $\times$
+
+\textbf{B12.} Homogeneous: $\left[\sqrt{l/g}\right] = \sqrt{\Len\,/\,(\Len\,\T^{-2})}
+= \sqrt{\T^2} = \T = [T]$; the factor $2\pi$ is dimensionless. \checkmark
+
+\textbf{B13.} Homogeneous: $\left[\sqrt{g h}\right] = \sqrt{(\Len\,\T^{-2})\,\Len} = \Len\,\T^{-1} = [v]$. \checkmark
+
+\textbf{B14.} Homogeneous: $\left[v^2/r\right] = \Len^2\,\T^{-2}\,/\,\Len = \Len\,\T^{-2} = [a]$. \checkmark
+
+\textbf{B15.} Homogeneous: $[F v] = (\M\,\Len\,\T^{-2})(\Len\,\T^{-1}) = \M\,\Len^2\,\T^{-3} = [P]$. \checkmark
+
+\textbf{B16.} Homogeneous: $\left[m v/t\right] = \M\,\Len\,\T^{-1}\,/\,\T = \M\,\Len\,\T^{-2} = [F]$
+(this is just $F = m a$ with $a = v/t$). \checkmark
+
+\subsection*{Part C}
+
+\textbf{C17.} $[k\,l^x g^y] = \Len^x\,(\Len\,\T^{-2})^y = \Len^{x+y}\,\T^{-2y}$ must equal $\T$.
+Hence $-2y = 1 \Rightarrow y = -\tfrac12$, and $x+y = 0 \Rightarrow x = \tfrac12$.
+So $T = k\sqrt{l/g}$ (with $k = 2\pi$ here).
+
+\textbf{C18.} Same dimensions as C17 with $h$ playing the role of $l$:
+$x = \tfrac12$, $y = -\tfrac12$, i.e.\ $t = k\sqrt{h/g}$ (indeed $h = \tfrac12 g t^2 \Rightarrow t = \sqrt{2h/g}$).
+
+\textbf{C19.} $\Len\,\T^{-1} = \Len^{x+y}\,\T^{-2y}$, so $y = \tfrac12$ and $x + y = 1 \Rightarrow x = \tfrac12$.
+Thus $v = k\sqrt{\lambda g}$ (the exact result has $k$ close to $1/\sqrt{2\pi}$).
+
+\textbf{C20.} $[k_s] = \M\,\T^{-2}$ (A6), so
+$[m^x k_s^y] = \M^{x+y}\,\T^{-2y}$ must equal $[\omega] = \T^{-1}$.
+Hence $x + y = 0$ and $-2y = -1 \Rightarrow y = \tfrac12$, $x = -\tfrac12$:
+$\omega = k\sqrt{k_s/m}$.
+
+\textbf{C21.} $[\eta] = \M\,\Len^{-1}\,\T^{-1}$, so
+$\left[\dfrac{r^x \rho g}{\eta}\right]
+= \Len^x\,(\M\,\Len^{-3})\,(\Len\,\T^{-2})\,(\M^{-1}\,\Len\,\T)
+= \Len^{x-1}\,\T^{-1}$. This must equal $[v] = \Len\,\T^{-1}$, so $x - 1 = 1 \Rightarrow x = 2$.
+The formula $v = k\,r^2 \rho g / \eta$ is homogeneous. \checkmark
+
+\textbf{C22.} $[h^x p^y] = (\M\,\Len^2\,\T^{-1})^x\,(\M\,\Len\,\T^{-1})^y
+= \M^{x+y}\,\Len^{2x+y}\,\T^{-(x+y)}$ must equal $[\lambda] = \Len$.
+From $\M$: $x + y = 0$; from $\T$: the same equation (consistent); from $\Len$:
+$2x + y = 1 \Rightarrow x = 1$, $y = -1$. So $\lambda = k\,h/p$ (exact result: $k=1$).
+
+\subsection*{Part D}
+
+\textbf{D23.} The first term: $[\tfrac12 m v] = \M\,\Len\,\T^{-1}$ (a momentum),
+while the second term and $[E]$ are $\M\,\Len^2\,\T^{-2}$.
+Since $[\tfrac12 m v] \neq [\tfrac12 m v^2]$, the kinetic term must be
+$\tfrac12 m v^2$: correct formula $E = \tfrac12 m v^2 + m g h$.
+
+\textbf{D24.} From A3, $[nRT] = (\M\,\Len^2\,\T^{-2}\,\Th^{-1})\,\Th = \M\,\Len^2\,\T^{-2} = [P][V]$.
+But $[nRT^2] = \M\,\Len^2\,\T^{-2}\,\Th$: an extra factor of temperature. Not homogeneous, so wrong.
+
+\textbf{D25.} $[m c \Delta T] = \M\,(\Len^2\,\T^{-2}\,\Th^{-1})\,\Th = \M\,\Len^2\,\T^{-2}$ (an energy),
+while $[L]$ as written is also $\M\,\Len^2\,\T^{-2}$. The formula as written is homogeneous,
+but then $L$ must be a \emph{total} latent heat (in joules), not a \emph{specific} one
+(which has dimensions $\Len^2\,\T^{-2}$, i.e.\ J/kg). The homogeneous writing consistent with
+the name ``specific'' is $Q = m c \Delta T + m L$. This shows homogeneity alone cannot
+detect a misplaced mass factor if the terms are silently reinterpreted.
+
+\textbf{D26.} No. $[\tfrac12 a t^2] = [a t^2] = \Len$: both writings are homogeneous, because
+$\tfrac12$ is a pure number. Homogeneity checks the \emph{structure} of a formula
+(dimensions, powers, placements), never its numerical coefficients.
+A missing factor of $2$, $\pi$, or $\tfrac12$ is invisible to dimensional analysis.
+
+\textbf{D27.} With $[L] = \M\,\Len^2\,\T^{-2}\,\I^{-2}$ (from $E = \tfrac12 L I^2$) and
+$[C] = \I^2\,\T^4\,(\M^{-1}\,\Len^{-2})$ (from $E = \tfrac12 C U^2$ and $[U] = \M\,\Len^2\,\T^{-3}\,\I^{-1}$):
+\begin{itemize}[itemsep=0pt]
+\item $[\sqrt{LC}] = \sqrt{\M\,\Len^2\,\T^{-2}\,\I^{-2} \cdot \M^{-1}\,\Len^{-2}\,\T^4\,\I^2} = \T$. \checkmark
+\item $[R C] = (\M\,\Len^2\,\T^{-3}\,\I^{-2})(\M^{-1}\,\Len^{-2}\,\T^4\,\I^2) = \T$. \checkmark
+\item $[L/R] = (\M\,\Len^2\,\T^{-2}\,\I^{-2})\,/\,(\M\,\Len^2\,\T^{-3}\,\I^{-2}) = \T$. \checkmark
+\end{itemize}
+All three are characteristic times of the circuit, as expected.
+
+\textbf{D28.} $\left[\dfrac{G M}{r}\right]
+= (\M^{-1}\,\Len^3\,\T^{-2})\,\M\,/\,\Len = \Len^2\,\T^{-2}$, so
+$\left[\sqrt{GM/r}\right] = \Len\,\T^{-1} = [v]$, and the factor $2$ is dimensionless. \checkmark
+
+\textbf{D29.} $\left[\dfrac{a^3}{G M}\right]
+= \Len^3\,/\,(\M^{-1}\,\Len^3\,\T^{-2}\,\M) = \T^2 = [T^2]$; the factor $4\pi^2$
+is a pure number. The formula is homogeneous. \checkmark
+
+\textbf{D30.} $[f\,(v+v_0)/v] = \T^{-1} \cdot (\Len\,\T^{-1} + \Len\,\T^{-1})/(\Len\,\T^{-1})
+= \T^{-1} = [f']$. Homogeneous. \checkmark\\
+No: dimensional analysis sees only dimensions, and $(v + v_0)$ and $(v - v_0)$ have
+strictly identical dimensions. The sign carries physical (not dimensional) information,
+so the reflex can validate the structure but never the sign.
+
+\end{document}
